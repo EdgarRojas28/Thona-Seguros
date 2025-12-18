@@ -1,0 +1,246 @@
+﻿@model ML.Usuario
+
+@using (Html.BeginForm("Form", "Usuario", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.IdUsuario, new { id = "IdUsuario" })
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(model => model.NombreCompleto, new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.NombreCompleto, new { @class = "form-control", id = "NombreCompleto", placeholder = "Nombre completo", onkeyup = "formatearNombre()" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(model => model.Hobby, new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.Hobby, new { @class = "form-control", id = "Hobby", placeholder = "Hobby" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(model => model.FechaNacimiento, new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.FechaNacimiento, new { @class = "form-control", id = "FechaNacimiento", type = "date" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            @Html.LabelFor(model => model.email, new { @class = "form-label" })
+            @Html.TextBoxFor(model => model.email, new { @class = "form-control", id = "Email", type = "email", placeholder = "correo@ejemplo.com" })
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" id="btnSubir" disabled>
+        Subir
+    </button>
+
+    <button type="button" class="btn btn-secondary me-2" id="btnReiniciar" disabled>
+        Reiniciar
+    </button>
+
+    <button type="button" class="btn btn-success me-2" id="btnFinalizar">
+        Finalizar
+    </button>
+
+}
+
+<script src="~/Scripts/jquery-3.7.0.js"></script>
+<script>
+    $('#btnReiniciar').on('click', function () {
+
+        
+        $('#IdUsuario').val('');
+        $('#NombreCompleto').val('');
+        $('#Hobby').val('');
+        $('#FechaNacimiento').val('');
+        $('#Email').val('');
+
+        $("#Email").prop("readonly", false);
+        $("#NombreCompleto").prop("readonly", false);
+        $("#Hobby").prop("readonly", false);
+        $("#FechaNacimiento").prop("readonly", false);
+
+        
+        $('#btnSubir').prop('disabled', true);
+        $('#btnReiniciar').prop('disabled', true);
+        $('#btnFinalizar').prop('disabled', false);
+    });
+
+    $('#btnFinalizar').on('click', function () {
+
+        let nombre = $('#NombreCompleto').val().trim();
+        let hobby = $('#Hobby').val().trim();
+        let email = $('#Email').val().trim();
+        let fecha = $('#FechaNacimiento').val();
+
+        if (nombre === "" || hobby === "" || email === "" || fecha === "") {
+            alert("Todos los campos son obligatorios");
+            return;
+        }
+
+        if (!validarEmail(email)) {
+            alert("Ingrese correctamente un email válido");
+            return;
+        }
+
+        if (!fechaValida(fecha)) {
+            alert("Ingrese una fecha válida");
+            return;
+        }
+
+        if (!mayorDe5(fecha)) {
+            alert("El usuario debe ser mayor de 5 años");
+            return;
+        }
+
+        
+        generarIdUsuario();
+
+        $("#Email").prop("readonly", true);
+        $("#NombreCompleto").prop("readonly", true);
+        $("#Hobby").prop("readonly", true);
+        $("#FechaNacimiento").prop("readonly", true);
+
+
+
+        $('#btnSubir').prop('disabled', false);
+        $('#btnReiniciar').prop('disabled', false);
+        $('#btnFinalizar').prop('disabled', true);
+        alert("Formulario listo para enviarse");
+
+      
+
+    });
+
+
+
+    function formatearNombre() {
+
+        let input = $('#NombreCompleto');
+        let valor = input.val();
+
+        valor = valor.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, "");
+        valor = valor.replace(/\s{2,}/g, ' ');
+        valor = valor.toLowerCase().split(' ').map((palabra, index) => {
+            if (palabra.length === 0) {
+                return "";
+            } else {
+                var primeraLetra = palabra.charAt(0).toUpperCase();
+                var resto = palabra.slice(1);
+                return primeraLetra + resto;
+            }
+        }).join(' ');
+
+        input.val(valor);
+    }
+
+
+    function validarEmail(email) {
+        const regex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        return regex.test(email);
+    }
+
+    function fechaValida(fecha) {
+        let hoy = new Date();
+        let f = new Date(fecha);
+        hoy.setHours(0, 0, 0, 0);
+        f.setHours(0, 0, 0, 0);
+        return f <= hoy;
+    }
+
+    function mayorDe5(fecha) {
+        let hoy = new Date();
+        let nacimiento = new Date(fecha);
+        let edad = hoy.getFullYear() - nacimiento.getFullYear();
+        let mes = hoy.getMonth() - nacimiento.getMonth();
+
+        if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+            edad--;
+        }
+        return edad >= 5;
+    }
+
+
+    function generarIdUsuario() {
+
+        let nombreCompleto = $('#NombreCompleto').val().trim();
+        let fecha = $('#FechaNacimiento').val();
+
+        if (nombreCompleto === "" || fecha === "") {
+            return;
+        }
+
+        nombreCompleto = nombreCompleto.replace(/\s+/g, ' ').trim();
+        $('#NombreCompleto').val(nombreCompleto);
+
+        let partes = nombreCompleto.split(' ');
+
+        if (partes.length < 3) {
+            alert("Ingresa al menos Nombre, Apellido Paterno y Apellido Materno");
+            return;
+        }
+
+        let apellidoMaterno = partes[partes.length - 1];
+        let apellidoPaterno = partes[partes.length - 2];
+
+        let nombre = partes[0];
+
+        let f = new Date(fecha);
+        let dd = String(f.getDate()).padStart(2, '0');
+        let mm = String(f.getMonth() + 1).padStart(2, '0');
+        let yy = String(f.getFullYear()).slice(-2);
+
+        let id =
+            apellidoPaterno.substring(0, 2).toUpperCase() +
+            apellidoMaterno.substring(0, 1).toUpperCase() +
+            nombre.substring(0, 1).toUpperCase() +
+            dd + mm + yy;
+
+        $('#IdUsuario').val(id);
+    }
+
+    $(document).ready(function () {
+
+        $('#NombreCompleto').on('blur', generarIdUsuario);
+        $('#FechaNacimiento').on('change', generarIdUsuario);
+
+        $('form').on('submit', function (e) {
+
+            let nombre = $('#NombreCompleto').val().trim();
+            let hobby = $('#Hobby').val().trim();
+            let email = $('#Email').val().trim();
+            let fecha = $('#FechaNacimiento').val();
+
+            console.log(nombre)
+            console.log(hobby)
+            console.log(email)
+            console.log(fecha)
+
+            if (nombre === "" || hobby === "" || email === "" || fecha === "") {
+                alert("Todos los campos son obligatorios");
+                e.preventDefault();
+                return;
+            }
+
+            if (!validarEmail(email)) {
+                alert("Ingrese correctamente un email válido");
+                e.preventDefault();
+                return;
+            }
+
+            if (!fechaValida(fecha)) {
+                alert("Ingrese una fecha válida");
+                e.preventDefault();
+                return;
+            }
+
+            if (!mayorDe5(fecha)) {
+                alert("El usuario debe ser mayor de 5 años");
+                e.preventDefault();
+                return;
+            }
+
+            generarIdUsuario();
+        });
+
+    });
+
+</script>

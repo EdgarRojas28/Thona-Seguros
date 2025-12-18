@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Thona Seguros", "Thona Seguros\Thona Seguros.csproj", "{04B5D88A-2BCC-435B-B79F-3304C6C988A9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ML", "ML\ML.csproj", "{F1343CAB-97B1-46AD-814F-297CA506FDA2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BL", "BL\BL.csproj", "{3B395A4A-9D00-482A-8010-857DF93DC46D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DL", "DL\DL.csproj", "{82C51F05-2006-41E9-A111-A262A5FF2532}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{04B5D88A-2BCC-435B-B79F-3304C6C988A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04B5D88A-2BCC-435B-B79F-3304C6C988A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04B5D88A-2BCC-435B-B79F-3304C6C988A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04B5D88A-2BCC-435B-B79F-3304C6C988A9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1343CAB-97B1-46AD-814F-297CA506FDA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1343CAB-97B1-46AD-814F-297CA506FDA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1343CAB-97B1-46AD-814F-297CA506FDA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1343CAB-97B1-46AD-814F-297CA506FDA2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B395A4A-9D00-482A-8010-857DF93DC46D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B395A4A-9D00-482A-8010-857DF93DC46D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B395A4A-9D00-482A-8010-857DF93DC46D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B395A4A-9D00-482A-8010-857DF93DC46D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82C51F05-2006-41E9-A111-A262A5FF2532}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82C51F05-2006-41E9-A111-A262A5FF2532}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82C51F05-2006-41E9-A111-A262A5FF2532}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82C51F05-2006-41E9-A111-A262A5FF2532}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

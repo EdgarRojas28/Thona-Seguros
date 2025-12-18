@@ -1,0 +1,41 @@
+﻿@model ML.Usuario
+@{
+    ViewBag.Title = "Index";
+}
+<h2 class="mb-4 text-primary">Usuarios</h2>
+
+@if (Model.usuarios != null)
+{
+    <div class="mb-3">
+        <a class="btn btn-success"
+           href="@Url.Action("Form", "Usuario", new { IdUsuario = 0 })">
+            <i class="bi bi-plus-circle"></i> Agregar usuario
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>ID</th>
+                    <th>NOMBRE</th>
+                    <th>HOBBY</th>
+                    <th>FECHA</th>
+                    <th>EMAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ML.Usuario usuario in Model.usuarios)
+                {
+                    <tr>
+                        <td class="fw-bold">@usuario.IdUsuario</td>
+                        <td>@usuario.NombreCompleto</td>
+                        <td>@usuario.Hobby</td>
+                        <td>@usuario.FechaNacimiento</td>
+                        <td>@usuario.email</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
